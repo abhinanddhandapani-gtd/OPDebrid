@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPDebrid Streamer</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>OPDebrid Streamer</h1>
+        </header>
+
+        <!-- API Key Section -->
+        <div class="card" id="api-section">
+            <div class="input-group">
+                <label for="api-key">Real-Debrid API Key</label>
+                <input type="password" id="api-key" placeholder="Enter your API Key">
+            </div>
+            <button id="save-key-btn">Save Key</button>
+            <p id="key-status" style="margin-top: 8px; font-size: 0.8rem; color: var(--accent-color); display: none;">Key Saved!</p>
+        </div>
+
+        <!-- Stream Section -->
+        <div class="card">
+            <h2>Stream Content</h2>
+            <div class="input-group">
+                <label for="magnet-link">Magnet Link</label>
+                <input type="text" id="magnet-link" placeholder="magnet:?xt=urn:btih:...">
+            </div>
+            <button id="stream-btn">
+                <span id="btn-text">Start Stream</span>
+                <div class="spinner hidden" id="loading-spinner"></div>
+            </button>
+        </div>
+
+        <!-- Player Section (Hidden by default) -->
+        <div class="card hidden" id="player-card">
+            <h3 id="video-title">Now Playing</h3>
+            <div id="video-container">
+                <video id="main-player" controls>
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <button id="close-player-btn" style="background: transparent; border: 1px solid var(--text-secondary); margin-top: 16px;">Close Player</button>
+        </div>
+
+        <!-- History Section -->
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <h2 style="margin: 0;">History</h2>
+                <button id="clear-history-btn" style="width: auto; padding: 6px 12px; font-size: 0.8rem; background: rgba(255,0,0,0.1); color: var(--danger-color); border: 1px solid var(--danger-color);">Clear</button>
+            </div>
+            <div class="history-list" id="history-list">
+                <!-- History items will be injected here -->
+                <p style="text-align: center; color: var(--text-secondary); font-size: 0.9rem;">No history yet.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast">Some text some message..</div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
